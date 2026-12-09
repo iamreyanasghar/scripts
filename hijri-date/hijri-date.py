@@ -7,7 +7,6 @@ Requires: pip install hijridate
 from datetime import datetime
 from hijridate import Gregorian
 
-# Hijri month names
 HIJRI_MONTHS = [
     "Muharram",
     "Safar",
@@ -25,13 +24,10 @@ HIJRI_MONTHS = [
 
 
 def main():
-    # Get current Gregorian date from the system
     now = datetime.now()
 
-    # Convert to Hijri
     hijri = Gregorian(now.year, now.month, now.day).to_hijri()
 
-    # Format as: 20 Jamadi ul-Sani 1448
     month_name = HIJRI_MONTHS[hijri.month - 1]
     print(f"{hijri.day} {month_name} {hijri.year}")
 
